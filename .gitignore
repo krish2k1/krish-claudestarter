@@ -1,0 +1,27 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Env files (templates only should be committed)
+.env
+.env.local
+.env.*.local
+
+# Node / package managers (delete these lines if the project uses them and you want lockfiles in git)
+# node_modules/
+# .pnp/
+
+# Build artifacts (project-specific — adjust during /init-project)
+# dist/
+# build/
+# .next/
+# coverage/
+
+# Claude Code per-user settings — keep .claude/settings.json (project) but ignore user-local
+.claude/settings.local.json

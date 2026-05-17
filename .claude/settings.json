@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(rg:*)",
+      "Bash(mkdir:*)",
+      "Bash(./scripts/*)",
+      "Read(./**)",
+      "Edit(./context/**)",
+      "Edit(./requirements/**)",
+      "Edit(./specs/**)",
+      "Edit(./plans/**)",
+      "Edit(./qa/**)",
+      "Edit(./uat/**)",
+      "Edit(./deployment/**)",
+      "Write(./context/**)",
+      "Write(./requirements/**)",
+      "Write(./specs/**)",
+      "Write(./plans/**)",
+      "Write(./qa/**)",
+      "Write(./uat/**)",
+      "Write(./deployment/**)",
+      "Write(./logs/**)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr merge:*)",
+      "Edit(./decisions/**)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./.claude/**)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(rm -rf:*)",
+      "Bash(git commit --amend:*)",
+      "Bash(git rebase:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/log-artifact-change.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/guard-sealed-artifacts.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/session-end-log.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "env": {
+    "FRAMEWORK_VERSION": "1.0.0"
+  }
+}
