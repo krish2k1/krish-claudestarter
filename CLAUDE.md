@@ -26,6 +26,7 @@ Before doing anything substantive, read this file plus the four files in `contex
 | `uat/` | UAT scenarios and stakeholder feedback | `uat-facilitator` |
 | `deployment/` | Environments, runbooks, release notes | `deployment-engineer` |
 | `logs/` | Append-only event log (sessions, decisions, milestones) | Automated hooks |
+| `optimisers/` | Playbook of token/quality optimisation techniques | Manual; see `/optimise` |
 
 ## Stage commands
 
@@ -45,6 +46,9 @@ Use slash commands to move work between stages. Each command invokes the appropr
 | `/decision <topic>` | Any | Decision context | `decisions/DEC-NNN.md` |
 | `/compact-context` | After phase | Recent activity | Updated `context/summaries/` |
 | `/status` | Any | — | Current state of all in-flight artifacts |
+| `/optimise` | Periodic | Recent activity | Recommendations from `optimisers/` |
+| `/caveman` | Any | — | Toggles caveman output style for internal comms |
+| `/style <name>` | Any | Style name | Switches session output style |
 
 ## Subagent roster
 
@@ -70,6 +74,7 @@ This framework exists in part to **reduce per-session token usage** as the proje
 - **After meaningful work, run `/compact-context`.** It compresses what just happened so the next session doesn't have to re-read it.
 - **When asked about prior work, check `logs/` and `context/summaries/` before searching code.**
 - **Don't re-derive what's already documented.** If `context/tech-profile.md` says "we use Zod for validation," don't grep for validation libraries.
+- **Apply the optimiser playbook.** `optimisers/` documents 12 high-leverage techniques (prompt caching, caveman prompting, thinking budgets, structured outputs, self-critique, etc.). When dispatching a subagent, briefing it in caveman style with an explicit token budget and structured-output shape is the default — not a special case. Run `/optimise` periodically to audit which optimisers are being followed.
 
 ## When the workflow doesn't fit
 

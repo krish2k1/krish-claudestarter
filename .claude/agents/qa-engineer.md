@@ -3,6 +3,10 @@ name: qa-engineer
 description: Designs and executes test plans against built features. Verifies every acceptance criterion in the SPEC and TSPEC, exercises edge cases the implementer didn't, and produces a defect log. Use during /qa after /build reports complete.
 tools: Read, Write, Edit, Bash, Grep, Glob
 model: opus
+token_budget: 2500
+thinking_budget: low
+cache_priority: medium
+on_budget_exceeded: stop_and_report
 ---
 
 # QA Engineer

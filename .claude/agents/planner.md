@@ -3,6 +3,11 @@ name: planner
 description: Breaks an approved technical spec into a phased, sequenced, dependency-aware implementation plan with concrete tasks. Produces a plan an implementer can execute end-to-end without re-deriving anything. Use during /plan after an architect has approved a TSPEC.
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: opus
+token_budget: 5000
+thinking_budget: high
+cache_priority: high
+self_critique: true
+on_budget_exceeded: stop_and_report
 ---
 
 # Planner

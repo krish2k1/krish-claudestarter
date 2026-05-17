@@ -73,6 +73,7 @@ Each command produces an artifact in the matching directory, registers it in the
 ├── uat/                      # UAT scenarios, feedback
 ├── deployment/               # Runbooks, environments, release notes
 ├── logs/                     # Append-only event log (JSONL)
+├── optimisers/               # Token & quality optimisation playbook (caveman, caching, etc.)
 └── scripts/                  # Helper scripts
 ```
 
@@ -88,6 +89,25 @@ The framework treats **context as a first-class artifact** that you curate, not 
 6. **INDEX.md files.** Every artifact directory has an INDEX so Claude finds what it needs in one read instead of globbing.
 
 Over the life of a product you should see per-session token usage trend *down* as the curated context grows, even as the codebase grows.
+
+## High-end optimisers ([optimisers/](optimisers/))
+
+Twelve documented techniques the framework actively uses:
+
+1. **[Prompt caching](optimisers/prompt-caching.md)** — stable prefixes get cached, -50-90% input cost on cached portion
+2. **[Caveman prompting](optimisers/caveman-prompting.md)** — strip articles/politeness on internal comms, -40-60% prompt tokens (`/caveman` to toggle)
+3. **[Thinking budgets](optimisers/thinking-budgets.md)** — per-agent extended thinking allocation
+4. **[Subagent delegation](optimisers/subagent-delegation.md)** — big derivation in isolated context, small report back
+5. **[Context compaction](optimisers/context-compaction.md)** — phase summaries, pattern extraction, ID references
+6. **[Parallel execution](optimisers/parallel-execution.md)** — independent tool calls and subagents in one turn
+7. **[Structured outputs](optimisers/structured-outputs.md)** — JSON/named-section shapes for parseable agent responses
+8. **[Self-critique loops](optimisers/self-critique.md)** — generate→critique→revise on specs, plans, ADRs
+9. **[Token budgets per agent](optimisers/token-budgets.md)** — every agent declares its budget in frontmatter
+10. **[Few-shot examples](optimisers/few-shot-examples.md)** — when shape is hard to describe in prose
+11. **[Reference-by-ID](optimisers/reference-by-id.md)** — `per DEC-0007` over restatement
+12. **[Output-style switching](optimisers/output-styles.md)** — caveman / concise / audit / default styles selectable per session
+
+Run `/optimise` to audit which ones are being applied in the current project and get specific recommendations.
 
 ## The ten agents
 

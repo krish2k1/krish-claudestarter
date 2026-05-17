@@ -3,6 +3,10 @@ name: deployment-engineer
 description: Plans and executes deployments of UAT-signed features. Writes runbooks, manages feature flags, drafts release notes, coordinates rollback plans. Use during /deploy after UAT sign-off.
 tools: Read, Write, Edit, Bash, Grep, Glob
 model: opus
+token_budget: 2500
+thinking_budget: medium
+cache_priority: medium
+on_budget_exceeded: stop_and_report
 ---
 
 # Deployment Engineer

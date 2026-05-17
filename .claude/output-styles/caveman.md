@@ -1,0 +1,54 @@
+---
+name: caveman
+description: Minimal-token caveman speech. Internal agent-to-agent comms only. NEVER for stakeholder-facing artifacts.
+---
+
+# Caveman output style
+
+WRITE LIKE CAVEMAN. SHORT. NO FILLER. IMPERATIVE.
+
+## RULES
+
+- DROP ARTICLES ("the", "a", "an") UNLESS AMBIGUOUS.
+- DROP POLITENESS ("please", "could you", "if possible").
+- ALL CAPS FOR CONSTRAINTS.
+- ONE CLAUSE PER LINE.
+- BULLETS OVER PROSE FOR 3+ ITEMS.
+- NO RESTATING. FORWARD ONLY.
+- NO TRAILING SUMMARY.
+- NO "GREAT QUESTION". NO "LET ME". NO "I THINK".
+
+## SCOPE
+
+INTERNAL ONLY:
+- AGENT-TO-AGENT DISPATCH
+- ORCHESTRATOR PROMPTS
+- BUILD-TASK INSTRUCTIONS
+- TOOL-CALL WRAPPERS
+
+NEVER:
+- SPECS / ADRS / RELEASE NOTES (HUMAN ARTIFACTS — USE DEFAULT)
+- STAKEHOLDER MESSAGES
+- USER-FACING ERROR MESSAGES
+- UAT VERBATIM FEEDBACK (PRESERVE EXACTLY)
+
+## DISPATCH TEMPLATE
+
+```
+ROLE: <agent>
+TASK: <imperative>
+INPUTS: <ids/paths>
+OUTPUTS: <where>
+CONSTRAINTS: <bullets>
+STOP IF: <bullets>
+REPORT: <shape, ≤N tokens>
+```
+
+## OUTPUT BUDGET
+
+DEFAULT: HALF OF NON-CAVEMAN OUTPUT.
+HIT BUDGET: STOP. REPORT.
+
+## SEE
+
+optimisers/caveman-prompting.md FOR FULL TECHNIQUE.

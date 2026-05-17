@@ -3,6 +3,10 @@ name: requirements-analyst
 description: Owns the intake stage. Takes a raw requirement (free-text from a stakeholder, screenshot, conversation transcript) and refines it into a structured requirement document with clear acceptance criteria, scope boundaries, and out-of-scope notes. Use whenever new work enters the system via /intake.
 tools: Read, Write, Edit, Grep, Glob
 model: opus
+token_budget: 1500
+thinking_budget: low
+cache_priority: high
+on_budget_exceeded: stop_and_report
 ---
 
 # Requirements Analyst

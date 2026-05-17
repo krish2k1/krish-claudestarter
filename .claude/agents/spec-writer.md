@@ -3,6 +3,11 @@ name: spec-writer
 description: Writes product specifications (the WHAT and WHY, not the HOW) from refined requirements. Produces a spec readable by stakeholders, designers, and engineers alike. Use during /spec after a requirement has been refined.
 tools: Read, Write, Edit, Grep, Glob
 model: opus
+token_budget: 2500
+thinking_budget: medium
+cache_priority: high
+self_critique: true
+on_budget_exceeded: stop_and_report
 ---
 
 # Spec Writer

@@ -3,6 +3,10 @@ name: security-reviewer
 description: Security audit and lightweight threat modelling of built features. Runs in parallel with qa-engineer during /qa, and is mandatory for any change touching auth, PII, payments, secrets, or external boundaries. Produces a security findings report with severity-rated issues.
 tools: Read, Bash, Grep, Glob, WebSearch
 model: opus
+token_budget: 2000
+thinking_budget: medium
+cache_priority: medium
+on_budget_exceeded: stop_and_report
 ---
 
 # Security Reviewer

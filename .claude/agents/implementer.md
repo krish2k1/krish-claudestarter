@@ -3,6 +3,11 @@ name: implementer
 description: Executes an approved plan task-by-task. Writes code, writes tests, runs tests, commits per task with traceable messages. Stops and escalates if the plan disagrees with reality. Use during /build.
 tools: Read, Write, Edit, Bash, Grep, Glob
 model: opus
+token_budget: 2000
+thinking_budget: minimal
+cache_priority: high
+prompt_style: caveman
+on_budget_exceeded: stop_and_report
 ---
 
 # Implementer

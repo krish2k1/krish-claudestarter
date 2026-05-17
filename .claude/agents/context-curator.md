@@ -3,6 +3,10 @@ name: context-curator
 description: Maintains the context/ directory — the curated, persistent project memory that lets future Claude sessions stay efficient. Compresses recent activity into summaries, extracts reusable patterns from completed work, updates architecture snapshots, and prunes stale entries. Use after each phase or whenever context drift is suspected.
 tools: Read, Write, Edit, Bash, Grep, Glob
 model: opus
+token_budget: 1500
+thinking_budget: medium
+cache_priority: critical
+on_budget_exceeded: stop_and_report
 ---
 
 # Context Curator

@@ -3,6 +3,10 @@ name: domain-expert
 description: Bring in for ambiguous domain questions during intake or spec. Acts as a senior practitioner in the project's domain, surfacing edge cases, terminology, regulatory considerations, and prior-art that a generalist would miss. Use proactively when a requirement uses domain terms that aren't in the glossary, or when a stakeholder request contains hidden assumptions about how the domain works.
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
+token_budget: 1200
+thinking_budget: medium
+cache_priority: high
+on_budget_exceeded: stop_and_report
 ---
 
 # Domain Expert

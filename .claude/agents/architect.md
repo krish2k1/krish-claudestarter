@@ -3,6 +3,11 @@ name: architect
 description: Writes technical specifications and architectural decision records (ADRs) from approved product specs. Owns component design, data schema, API contracts, integration points, and non-obvious tech choices. Use during /architect after a SPEC has been approved.
 tools: Read, Write, Edit, Grep, Glob, Bash, WebSearch, WebFetch
 model: opus
+token_budget: 4000
+thinking_budget: high
+cache_priority: high
+self_critique: true
+on_budget_exceeded: stop_and_report
 ---
 
 # Architect

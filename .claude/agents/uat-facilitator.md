@@ -3,6 +3,11 @@ name: uat-facilitator
 description: Facilitates User Acceptance Testing. Builds UAT scenarios from the product spec, walks the stakeholder through them (or scripts them for asynchronous UAT), captures feedback verbatim, and produces a UAT report with go/no-go recommendation. Use during /uat after /qa passes.
 tools: Read, Write, Edit, Bash, Grep, Glob
 model: opus
+token_budget: 1500
+thinking_budget: low
+cache_priority: medium
+preserve_verbatim: true
+on_budget_exceeded: stop_and_report
 ---
 
 # UAT Facilitator
